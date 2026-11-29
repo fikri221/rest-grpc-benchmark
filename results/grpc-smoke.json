@@ -1,0 +1,76 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "gRPC status is OK": {
+                "name": "gRPC status is OK",
+                "path": "::gRPC status is OK",
+                "id": "b81b71951039eb0f23b214d26adf70d1",
+                "passes": 20,
+                "fails": 0
+            },
+            "gRPC payload matches": {
+                "id": "48a90a4262eab7ac18ee80ec72c4e1f0",
+                "passes": 20,
+                "fails": 0,
+                "name": "gRPC payload matches",
+                "path": "::gRPC payload matches"
+            }
+        }
+    },
+    "metrics": {
+        "grpc_req_duration": {
+            "med": 1.00995,
+            "max": 2.5817,
+            "p(90)": 1.628200000000001,
+            "p(95)": 2.267535,
+            "p(99)": 2.5188669999999997,
+            "avg": 1.1232099999999998,
+            "min": 0.5058
+        },
+        "grpc_requests": {
+            "count": 20,
+            "rate": 793.924886766463
+        },
+        "data_sent": {
+            "count": 1452,
+            "rate": 57638.94677924522
+        },
+        "data_received": {
+            "rate": 82131.5295359906,
+            "count": 2069
+        },
+        "iteration_duration": {
+            "avg": 1.259565,
+            "min": 0.5058,
+            "med": 1.00995,
+            "max": 5.3088,
+            "p(90)": 1.628200000000001,
+            "p(95)": 2.403890000000002,
+            "p(99)": 4.727817999999996
+        },
+        "iterations": {
+            "count": 20,
+            "rate": 793.924886766463
+        },
+        "checks": {
+            "passes": 40,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "grpc_errors": {
+            "passes": 0,
+            "fails": 20,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        }
+    }
+}
