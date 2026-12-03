@@ -1,38 +1,31 @@
 package com.project.rest_grpc_benchmark.service;
 
 import com.project.rest_grpc_benchmark.dto.ProductResponse;
+import com.project.rest_grpc_benchmark.entity.Product;
+import com.project.rest_grpc_benchmark.repository.ProductRepository;
 import org.springframework.stereotype.Service;
-
-import java.math.BigDecimal;
-import java.util.Map;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ProductService {
 
-    private static final Map<Long, ProductResponse> PRODUCTS = Map.of(
-            1L, new ProductResponse(
-                    1L, "MacBook Pro M4", "Electronics",
-                    new BigDecimal("25000000"), 10
-            ),
-            2L, new ProductResponse(
-                    2L, "Mechanical Keyboard", "Accessories",
-                    new BigDecimal("1500000"), 25
-            ),
-            3L, new ProductResponse(
-                    3L, "Gaming Mouse", "Accessories",
-                    new BigDecimal("750000"), 50
-            )
-    );
+    private final ProductRepository productRepository;
 
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+    @Transactional(readOnly = true)
     public ProductResponse getProduct(Long id) {
-        ProductResponse product = PRODUCTS.get(id);
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Product not found: " + id));
 
-        if (product == null) {
-            throw new IllegalArgumentException(
-                    "Product not found: " + id
-            );
-        }
-
-        return product;
+        return new ProductResponse(
+                product.getId(),
+                product.getName(),
+                product.getCategory(),
+                product.getPrice().stripTrailingZeros(),
+                product.getStock()
+        );
     }
 }

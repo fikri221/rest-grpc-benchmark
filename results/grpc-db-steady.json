@@ -1,0 +1,88 @@
+{
+    "metrics": {
+        "iterations": {
+            "rate": 2667.4860644537257,
+            "count": 160172
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "checks": {
+            "passes": 320344,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "grpc_requests": {
+            "count": 160172,
+            "rate": 2667.4860644537257
+        },
+        "iteration_duration": {
+            "p(99)": 52.33727300000011,
+            "avg": 3.733558217416274,
+            "min": 0,
+            "med": 1.8316,
+            "max": 109.9672,
+            "p(50)": 1.8316,
+            "p(90)": 2.886379999999999,
+            "p(95)": 4.432544999999998
+        },
+        "grpc_errors": {
+            "passes": 0,
+            "fails": 160172,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "grpc_req_duration": {
+            "min": 0,
+            "med": 1.6752,
+            "max": 109.121,
+            "p(50)": 1.6752,
+            "p(90)": 2.6946,
+            "p(95)": 4.177624999999991,
+            "p(99)": 51.96393400000004,
+            "avg": 3.551764485677906
+        },
+        "data_sent": {
+            "rate": 173820.6610475193,
+            "count": 10437244
+        },
+        "vus": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "data_received": {
+            "count": 15537974,
+            "rate": 258767.63176363107
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "gRPC status is OK": {
+                "passes": 160172,
+                "fails": 0,
+                "name": "gRPC status is OK",
+                "path": "::gRPC status is OK",
+                "id": "b81b71951039eb0f23b214d26adf70d1"
+            },
+            "gRPC payload matches": {
+                "name": "gRPC payload matches",
+                "path": "::gRPC payload matches",
+                "id": "48a90a4262eab7ac18ee80ec72c4e1f0",
+                "passes": 160172,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}
