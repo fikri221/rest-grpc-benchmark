@@ -8,10 +8,15 @@ option java_outer_classname = "ProductProto";
 
 service ProductService {
   rpc GetProduct (ProductRequest) returns (ProductResponse);
+  rpc ListProducts (ListProductsRequest) returns (ProductListResponse);
 }
 
 message ProductRequest {
   int64 id = 1;
+}
+
+message ListProductsRequest {
+  int32 limit = 1;
 }
 
 message ProductResponse {
@@ -20,4 +25,8 @@ message ProductResponse {
   string category = 3;
   string price = 4;
   int32 stock = 5;
+}
+
+message ProductListResponse {
+  repeated ProductResponse products = 1;
 }

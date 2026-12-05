@@ -1,0 +1,88 @@
+{
+    "root_group": {
+        "checks": {
+            "gRPC status is OK": {
+                "name": "gRPC status is OK",
+                "path": "::gRPC status is OK",
+                "id": "b81b71951039eb0f23b214d26adf70d1",
+                "passes": 25921,
+                "fails": 0
+            },
+            "gRPC large payload matches": {
+                "passes": 25921,
+                "fails": 0,
+                "name": "gRPC large payload matches",
+                "path": "::gRPC large payload matches",
+                "id": "7e0e4be5bb19c6cfd92b49d67741fefd"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "grpc_large_errors": {
+            "passes": 0,
+            "fails": 25921,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "iteration_duration": {
+            "p(50)": 7.7012,
+            "p(90)": 50.8228,
+            "p(95)": 52.8069,
+            "p(99)": 55.85279999999999,
+            "avg": 23.144629566760564,
+            "min": 2.6669,
+            "med": 7.7012,
+            "max": 108.4425
+        },
+        "data_sent": {
+            "rate": 33749.378981918744,
+            "count": 2026473
+        },
+        "grpc_req_duration": {
+            "p(90)": 48.4033,
+            "p(95)": 50.3414,
+            "p(99)": 52.919979999999995,
+            "avg": 20.71778002391877,
+            "min": 0.9973,
+            "med": 4.6418,
+            "max": 72.1138,
+            "p(50)": 4.6418
+        },
+        "grpc_large_requests": {
+            "count": 25921,
+            "rate": 431.69469940646417
+        },
+        "data_received": {
+            "count": 509789767,
+            "rate": 8490163.968425462
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "iterations": {
+            "count": 25921,
+            "rate": 431.69469940646417
+        },
+        "vus": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "checks": {
+            "passes": 51842,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        }
+    }
+}

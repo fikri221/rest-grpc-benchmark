@@ -72,6 +72,18 @@ Payload: single `ProductResponse` (`id`, `name`, `category`, `price`, `stock`, ~
 | `ghz` `-c 10 --connections 10` (60s) | 162,635 | 162,625 | **2,710.66** | 3.528 | 1.639 | 2.410 | 3.972 | 53.828 |
 | `ghz` `-c 50 --connections 2` (30s, HTTP/2 multiplex) | 121,398 | 121,348 | **4,046.71** | 11.781 | 3.697 | 68.772 | 74.673 | 79.962 |
 
+### 4. Large Payload Benchmark (500 Items, PostgreSQL, Bonus)
+
+Endpoint: `GET /api/products?limit=500` (~40.5 KB JSON) vs `ListProducts(limit=500)` (~19.2 KB Protobuf).
+
+| Tool & Protocol | Requests | Throughput (req/s) | Data Received | Avg (ms) | p50 (ms) | p90 (ms) | p95 (ms) | p99 (ms) | Errors |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `k6` REST `steady` (10 VUs, 1m) | 44,932 | **748.64** | 1,743.42 MB (~39.7 KB/req) | 11.558 | 4.692 | 51.059 | 59.647 | 66.576 | 0 |
+| `k6` gRPC `steady` (10 VUs, 1m) | 25,921 | **431.69** | **486.17 MB (~19.2 KB/req)** | 20.718 | 4.642 | 48.403 | 50.341 | **52.920** | 0 |
+| `ghz` gRPC `-c 10 --connections 10` (30s) | 8,963 | 298.78 | N/A | 33.382 | 47.695 | 52.238 | 53.058 | 54.502 | 10 |
+
+**Large-payload takeaway:** Protobuf cut wire payload size by **~52%** (~19.2 KB vs ~39.7 KB per response) and kept `p99` tail latency lower (`52.92 ms` vs `66.58 ms`), while REST still led in `localhost` throughput (`748.64 req/s` vs `431.69 req/s`) because loopback bandwidth is free and Jackson streams directly without building 500 intermediate Protobuf builder objects. Over bandwidth-constrained or WAN networks, that 52% payload reduction would directly favor gRPC.
+
 ---
 
 ## Key Conclusions
